@@ -1,0 +1,1 @@
+import mongoose from 'mongoose';const schema=new mongoose.Schema({name:{type:String,required:true,trim:true,maxlength:100},phone:{type:String,required:true,unique:true,trim:true,index:true},email:{type:String,trim:true,lowercase:true}},{timestamps:true});export default mongoose.model('User',schema);
