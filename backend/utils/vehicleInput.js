@@ -15,7 +15,7 @@ export function vehicleInput(body, file, creating=false) {
  }
  if(body.seats!==undefined){out.seats=Number(body.seats);if(!Number.isInteger(out.seats)||out.seats<1||out.seats>30)throw new HttpError(400,'Seats must be an integer between 1 and 30.');}
  if(body.price!==undefined){out.price=body.price===''||body.price===null?null:Number(body.price);if(out.price!==null&&(!Number.isFinite(out.price)||out.price<0))throw new HttpError(400,'Price must be a non-negative number.');}
- if(file)out.image=`/uploads/${file.filename}`;
+ if(file)out.image=file.url;
  else if(body.image!==undefined){
   if(typeof body.image!=='string')throw new HttpError(400,'Image must be uploaded as a file using multipart/form-data.');
   if(body.image.trim())out.image=body.image.trim();
