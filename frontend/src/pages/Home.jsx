@@ -1,3 +1,4 @@
+import Welcome from '../components/Welcome.jsx';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -47,47 +48,7 @@ export default function Home() {
       {/* SEO: Breadcrumb schema */}
       <StructuredData schema={breadcrumbs} id="breadcrumb-home" />
 
-      <section className="hero">
-        <div className="hero-bg"/>
-        <div className="hero-shade"/>
-        <div className="wrap hero-inner">
-          <motion.div
-            className="hero-copy"
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: .7 }}
-          >
-            <p className="eyebrow"><i/>Your trusted travel companion · Kolhapur</p>
-            <h1>Your journey.<br/><em>Our responsibility.</em></h1>
-            <p className="hero-desc">
-              Experience safe, comfortable and reliable travel with Shourya Travels.
-              Your next journey starts with a conversation.
-            </p>
-            <div className="hero-buttons">
-              <a className="btn gold" href="#booking">Book your journey <ArrowRight size={17}/></a>
-              <Link className="btn glass" to="/vehicles">Explore vehicles <ArrowUpRight size={16}/></Link>
-            </div>
-            <div className="hero-trust">
-              <div className="stars"><Star/><Star/><Star/><Star/><Star/></div>
-              <small>Local service. Personal care.</small>
-            </div>
-          </motion.div>
-          <div className="hero-stamp">
-            <span>EST. IN KOLHAPUR</span>
-            <b>Ready when<br/>you are.</b>
-            <small>01 / JOURNEY</small>
-          </div>
-        </div>
-        <a
-          className="hero-credit"
-          href="https://commons.wikimedia.org/wiki/File:Kolhapur_at_night_from_Rankala.jpg"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Kolhapur city from Rankala · Ajinkya A Shinde · CC BY-SA 4.0
-        </a>
-        <a className="scrollcue" href="#booking">Scroll to plan your journey <span>↓</span></a>
-      </section>
+      <Welcome />
 
       <section id="booking" className="wrap booking-wrap">
         <BookingForm vehicles={v} onSubmit={trackBookingSubmit} />
